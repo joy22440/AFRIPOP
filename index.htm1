@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP | Shop Everything</title>
+
+<style>
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+body {
+ background: #080808;
+ color: white;
+ font-family: Arial, sans-serif;
+}
+
+header {
+ padding: 22px 7%;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-bottom: 1px solid #b89646;
+}
+
+.logo {
+ color: #d4af37;
+ font-size: 30px;
+ font-weight: bold;
+}
+
+nav a {
+ color: white;
+ text-decoration: none;
+ margin-left: 20px;
+}
+
+.hero {
+ text-align: center;
+ padding: 100px 20px;
+}
+
+.hero h1 {
+ color: #d4af37;
+ font-size: 48px;
+ margin-bottom: 20px;
+}
+
+.hero p {
+ color: #ddd;
+ font-size: 18px;
+ margin-bottom: 30px;
+}
+
+button {
+ background: #d4af37;
+ color: black;
+ border: none;
+ padding: 15px 30px;
+ font-weight: bold;
+ cursor: pointer;
+}
+
+.categories {
+ padding: 40px 7%;
+ text-align: center;
+}
+
+.categories h2 {
+ color: #d4af37;
+ margin-bottom: 30px;
+}
+
+.category-box {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 20px;
+}
+
+.category {
+ border: 1px solid #d4af37;
+ padding: 30px;
+ min-width: 150px;
+}
+
+footer {
+ text-align: center;
+ padding: 30px;
+ border-top: 1px solid #b89646;
+ margin-top: 50px;
+ color: #d4af37;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">AFRIPOP</div>
+ <nav>
+ <a href="#">Home</a>
+ <a href="#">Categories</a>
+ <a href="#">Vendors</a>
+ <a href="#">Login</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO AFRIPOP</h1>
+ <p>Discover. Shop. Connect. Everything in One Place.</p>
+ <button onclick="alert('Welcome to AFRIPOP!')">
+ START SHOPPING
+ </button>
+</section>
+
+<section class="categories">
+ <h2>EXPLORE CATEGORIES</h2>
+
+ <div class="category-box">
+ <div class="category">Fashion</div>
+ <div class="category">Electronics</div>
+ <div class="category">Beauty</div>
+ <div class="category">Home & Living</div>
+ </div>
+</section>
+
+<footer>
+ ©️ 2026 AFRIPOP. All Rights Reserved.
+</footer>
+
+</body>
+</html>
