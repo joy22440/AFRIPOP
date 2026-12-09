@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Become an AFRIPOP Vendor</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFFAF0;
+    color: #292329;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #650B65;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: #E52525;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.notice {
+    margin-top: 20px;
+    padding: 12px;
+    background: #FFF3D8;
+    border-radius: 8px;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #650B65;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>JOIN AFRIPOP</h1>
+
+<p class="subtitle">
+Become a vendor and bring your business
+to our growing online marketplace.
+</p>
+
+<form id="vendorForm">
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your full name" required>
+
+<label>Business Name</label>
+<input type="text" placeholder="Enter your business name" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter your email" required>
+
+<label>Phone Number</label>
+<input type="tel" placeholder="Enter your phone number" required>
+
+<label>Business Category</label>
+
+<select required>
+<option value="">Select a category</option>
+<option>Fashion</option>
+<option>Electronics</option>
+<option>Beauty</option>
+<option>Home & Living</option>
+<option>Shoes & Bags</option>
+<option>Accessories</option>
+<option>Other</option>
+</select>
+
+<button type="submit">REGISTER AS A VENDOR</button>
+
+</form>
+
+<div class="notice">
+<strong>Important:</strong> This is a registration-page preview.
+Account registration is not active yet. Do not enter or submit
+real personal information.
+</div>
+
+<a href="index.html" class="back">← Back to AFRIPOP Homepage</a>
+
+</div>
+
+<script>
+document.getElementById("vendorForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    alert("Vendor registration is coming soon!");
+});
+</script>
+
+</body>
+</html>
