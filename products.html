@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop AFRIPOP</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #FFFAF0;
+    color: #292329;
+}
+
+header {
+    background: #650B65;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #650B65;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #650B65;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories span {
+    background: white;
+    padding: 12px 16px;
+    border-radius: 20px;
+    border: 1px solid #eee;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.image-placeholder {
+    height: 130px;
+    background: #FFF3D8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #E52525;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card button {
+    width: 100%;
+    padding: 11px;
+    background: #E52525;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.notice {
+    background: #FFF3D8;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 25px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    background: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AFRIPOP</h1>
+<p>Discover amazing products from different vendors</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="Customer-register.html">Join as Customer</a>
+<a href="Vendor-register.html">Become a Vendor</a>
+</nav>
+
+<div class="container">
+
+<h2>Discover Products</h2>
+
+<input
+type="search"
+class="search"
+placeholder="Search for products..."
+>
+
+<div class="categories">
+<span>Fashion</span>
+<span>Electronics</span>
+<span>Beauty</span>
+<span>Home & Living</span>
+<span>Shoes & Bags</span>
+<span>Accessories</span>
+</div>
+
+<h2>Featured Products</h2>
+
+<div class="products">
+
+<div class="card">
+<div class="image-placeholder">👗</div>
+<h3>Fashion Collection</h3>
+<p class="price">Price coming soon</p>
+<button type="button">View Product</button>
+</div>
+
+<div class="card">
+<div class="image-placeholder">📱</div>
+<h3>Electronics</h3>
+<p class="price">Price coming soon</p>
+<button type="button">View Product</button>
+</div>
+
+<div class="card">
+<div class="image-placeholder">💄</div>
+<h3>Beauty Products</h3>
+<p class="price">Price coming soon</p>
+<button type="button">View Product</button>
+</div>
+
+<div class="card">
+<div class="image-placeholder">🛋️</div>
+<h3>Home & Living</h3>
+<p class="price">Price coming soon</p>
+<button type="button">View Product</button>
+</div>
+
+<div class="card">
+<div class="image-placeholder">👟</div>
+<h3>Shoes & Bags</h3>
+<p class="price">Price coming soon</p>
+<button type="button">View Product</button>
+</div>
+
+<div class="card">
+<div class="image-placeholder">👜</div>
+<h3>Accessories</h3>
+<p class="price">Price coming soon</p>
+<button type="button">View Product</button>
+</div>
+
+</div>
+
+<div class="notice">
+<strong>Coming soon:</strong> Real product listings, vendor uploads,
+shopping carts and secure checkout will be activated when AFRIPOP's
+database and marketplace system are connected.
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 AFRIPOP Marketplace. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
