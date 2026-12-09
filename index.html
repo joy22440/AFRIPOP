@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AFRIPOP | Discover. Shop. Connect.</title>
+<title>AFRIPOP | Online Marketplace</title>
 
 <style>
 * {
@@ -15,90 +15,80 @@
 
 :root {
     --gold: #D9A52E;
+    --cream: #FFFAF0;
     --purple: #650B65;
     --red: #E52525;
-    --cream: #FFFAF0;
-    --dark: #241C24;
+    --dark: #292329;
 }
 
 body {
+    font-family: Arial, sans-serif;
     background: var(--cream);
     color: var(--dark);
-    font-family: Arial, sans-serif;
 }
 
 header {
-    background: var(--cream);
-    padding: 18px 5%;
+    padding: 20px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 15px;
     border-bottom: 2px solid var(--gold);
 }
 
 .logo {
     font-size: 30px;
     font-weight: bold;
-    color: var(--gold);
+    color: var(--purple);
 }
 
 .logo span {
-    color: var(--red);
-}
-
-.tagline {
-    font-size: 11px;
-    color: var(--purple);
+    color: var(--gold);
 }
 
 nav {
     display: flex;
     gap: 18px;
-    align-items: center;
+    flex-wrap: wrap;
 }
 
 nav a {
-    text-decoration: none;
     color: var(--dark);
+    text-decoration: none;
     font-weight: bold;
-    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--purple);
 }
 
 .login {
-    background: var(--red);
+    background: var(--purple);
     color: white;
-    padding: 12px 20px;
+    padding: 11px 18px;
     border-radius: 25px;
 }
 
 .hero {
-    padding: 75px 7%;
-    background: linear-gradient(110deg, var(--gold), var(--cream), #E9C6E9);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
+    padding: 85px 7%;
+    text-align: center;
+    background: linear-gradient(120deg, #EBD18D, #FFFAF0, #E9D5E9);
 }
 
 .hero h1 {
-    font-size: 48px;
     color: var(--purple);
-    margin-bottom: 15px;
+    font-size: 45px;
+    margin-bottom: 20px;
 }
 
 .hero p {
     font-size: 19px;
     margin-bottom: 25px;
+    line-height: 1.6;
 }
 
-.hero h2 {
-    color: var(--red);
-    font-size: 24px;
-}
-
-.btn {
+.button {
     display: inline-block;
     background: var(--red);
     color: white;
@@ -106,49 +96,63 @@ nav a {
     border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
-    border: none;
-    cursor: pointer;
 }
 
-.categories {
-    padding: 45px 5%;
-    text-align: center;
+.button:hover {
+    background: var(--purple);
+}
+
+.search {
+    max-width: 500px;
+    margin: 25px auto 0;
+}
+
+.search input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid var(--gold);
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+section {
+    padding: 55px 6%;
 }
 
 .section-title {
+    text-align: center;
     color: var(--purple);
     font-size: 30px;
     margin-bottom: 30px;
 }
 
-.category-box {
+.category-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
 }
 
 .category {
     background: white;
-    padding: 25px 10px;
     border: 1px solid var(--gold);
-    border-radius: 18px;
+    border-radius: 15px;
+    padding: 28px 12px;
+    text-align: center;
     font-weight: bold;
-    box-shadow: 0 3px 10px #00000010;
+    font-size: 17px;
 }
 
-.category .icon {
-    font-size: 35px;
+.category span {
     display: block;
+    font-size: 35px;
     margin-bottom: 12px;
 }
 
 .products {
-    padding: 45px 5%;
-    background: #F8EBD5;
-    text-align: center;
+    background: #F5EBD7;
 }
 
-.product-box {
+.product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 20px;
@@ -156,43 +160,36 @@ nav a {
 
 .product {
     background: white;
-    padding: 20px;
-    border-radius: 18px;
-    box-shadow: 0 3px 12px #00000015;
+    border-radius: 15px;
+    padding: 25px 15px;
+    text-align: center;
 }
 
 .product-image {
     font-size: 65px;
-    padding: 20px;
+    margin-bottom: 15px;
 }
 
 .product h3 {
-    margin: 12px 0;
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.product p {
+    margin-bottom: 15px;
 }
 
 .price {
     color: var(--red);
     font-weight: bold;
-    margin: 12px;
-    font-size: 18px;
-}
-
-.add-btn {
-    background: var(--gold);
-    color: var(--dark);
-    border: none;
-    padding: 12px 20px;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
 }
 
 .vendor {
-    margin: 35px 5%;
-    padding: 40px 20px;
-    text-align: center;
-    background: linear-gradient(120deg, var(--gold), var(--cream));
+    margin: 35px 6%;
+    padding: 45px 20px;
+    background: linear-gradient(120deg, #EBD18D, #F5E6F5);
     border-radius: 20px;
+    text-align: center;
 }
 
 .vendor h2 {
@@ -202,10 +199,265 @@ nav a {
 }
 
 .vendor p {
-    margin-bottom: 20px;
-    line-height: 1.6;
+    line-height: 1.7;
+    margin-bottom: 22px;
 }
 
 .benefits {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.benefit {
+    padding: 20px;
+}
+
+.benefit span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 12px;
+}
+
+footer a {
+    color: #F5D98B;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">AFRI<span>POP</span></div>
+        <div style="color:#650B65;font-size:11px;">
+            DISCOVER. SHOP. CONNECT.
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#vendors">Vendors</a>
+        <a href="#login" class="login">Login</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <h1>WELCOME TO AFRIPOP</h1>
+
+    <p>
+        Discover. Shop. Connect.<br>
+        Everything you love, all in one place.
+    </p>
+
+    <a href="#categories" class="button">
+        START SHOPPING
+    </a>
+
+    <div class="search">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search categories..."
+            oninput="searchCategories()"
+        >
+    </div>
+
+</section>
+
+<section id="categories">
+
+    <h2 class="section-title">EXPLORE CATEGORIES</h2>
+
+    <div class="category-grid" id="categoryGrid">
+
+        <div class="category">
+            <span>👗</span>Fashion
+        </div>
+
+        <div class="category">
+            <span>📱</span>Electronics
+        </div>
+
+        <div class="category">
+            <span>💄</span>Beauty
+        </div>
+
+        <div class="category">
+            <span>🏠</span>Home & Living
+        </div>
+
+        <div class="category">
+            <span>👟</span>Shoes & Bags
+        </div>
+
+        <div class="category">
+            <span>💍</span>Accessories
+        </div>
+
+    </div>
+
+</section>
+
+<section class="products" id="products">
+
+    <h2 class="section-title">DISCOVER OUR MARKETPLACE</h2>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <div class="product-image">👜</div>
+            <h3>Fashion & Bags</h3>
+            <p>Discover beautiful collections.</p>
+        </div>
+
+        <div class="product">
+            <div class="product-image">👗</div>
+            <h3>Latest Fashion</h3>
+            <p>Explore different styles.</p>
+        </div>
+
+        <div class="product">
+            <div class="product-image">📱</div>
+            <h3>Electronics</h3>
+            <p>Explore electronic products.</p>
+        </div>
+
+        <div class="product">
+            <div class="product-image">💄</div>
+            <h3>Beauty Products</h3>
+            <p>Discover beauty collections.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="vendor" id="vendors">
+
+    <h2>BECOME AN AFRIPOP VENDOR</h2>
+
+    <p>
+        Own a business? Bring your products to AFRIPOP.
+        Connect with customers and grow your business
+        in our online marketplace.
+    </p>
+
+    <a href="#login" class="button">JOIN AFRIPOP</a>
+
+</section>
+
+<section class="benefits">
+
+    <div class="benefit">
+        <span>🛍️</span>
+        <h3>Many Vendors</h3>
+        <p>Different businesses in one marketplace.</p>
+    </div>
+
+    <div class="benefit">
+        <span>🌍</span>
+        <h3>Shop Anywhere</h3>
+        <p>Discover products from different sellers.</p>
+    </div>
+
+    <div class="benefit">
+        <span>⭐</span>
+        <h3>One Marketplace</h3>
+        <p>Your shopping destination in one place.</p>
+    </div>
+
+</section>
+
+<section id="login" style="text-align:center;">
+
+    <h2 class="section-title">WELCOME TO AFRIPOP</h2>
+
+    <p>
+        Customer and vendor account registration
+        will be available soon.
+    </p>
+
+</section>
+
+<footer>
+
+    <h2>AFRIPOP</h2>
+
+    <p>DISCOVER. SHOP. CONNECT.</p>
+
+    <p>
+        <a href="#home">Home</a> |
+        <a href="#categories">Categories</a> |
+        <a href="#vendors">Become a Vendor</a>
+    </p>
+
+    <p>Customer Support | About Us | Contact</p>
+
+    <p>© 2026 AFRIPOP. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+function searchCategories() {
+
+    const input = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const categories = document
+        .querySelectorAll(".category");
+
+    categories.forEach(function(category) {
+
+        const name = category.textContent.toLowerCase();
+
+        category.style.display =
+            name.includes(input) ? "block" : "none";
+
+    });
+}
+</script>
+
+</body>
+</html>
