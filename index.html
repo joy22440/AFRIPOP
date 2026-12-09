@@ -3,134 +3,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFRIPOP | Shop Everything</title>
+
+<title>AFRIPOP | Discover. Shop. Connect.</title>
 
 <style>
 * {
- margin: 0;
- padding: 0;
- box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #D9A52E;
+    --purple: #650B65;
+    --red: #E52525;
+    --cream: #FFFAF0;
+    --dark: #241C24;
 }
 
 body {
- background: #080808;
- color: white;
- font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
 }
 
 header {
- padding: 22px 7%;
- display: flex;
- justify-content: space-between;
- align-items: center;
- border-bottom: 1px solid #b89646;
+    background: var(--cream);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--gold);
 }
 
 .logo {
- color: #d4af37;
- font-size: 30px;
- font-weight: bold;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.tagline {
+    font-size: 11px;
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
 }
 
 nav a {
- color: white;
- text-decoration: none;
- margin-left: 20px;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login {
+    background: var(--red);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
 }
 
 .hero {
- text-align: center;
- padding: 100px 20px;
+    padding: 75px 7%;
+    background: linear-gradient(110deg, var(--gold), var(--cream), #E9C6E9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
 .hero h1 {
- color: #d4af37;
- font-size: 48px;
- margin-bottom: 20px;
+    font-size: 48px;
+    color: var(--purple);
+    margin-bottom: 15px;
 }
 
 .hero p {
- color: #ddd;
- font-size: 18px;
- margin-bottom: 30px;
+    font-size: 19px;
+    margin-bottom: 25px;
 }
 
-button {
- background: #d4af37;
- color: black;
- border: none;
- padding: 15px 30px;
- font-weight: bold;
- cursor: pointer;
+.hero h2 {
+    color: var(--red);
+    font-size: 24px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
 }
 
 .categories {
- padding: 40px 7%;
- text-align: center;
+    padding: 45px 5%;
+    text-align: center;
 }
 
-.categories h2 {
- color: #d4af37;
- margin-bottom: 30px;
+.section-title {
+    color: var(--purple);
+    font-size: 30px;
+    margin-bottom: 30px;
 }
 
 .category-box {
- display: flex;
- justify-content: center;
- flex-wrap: wrap;
- gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
 }
 
 .category {
- border: 1px solid #d4af37;
- padding: 30px;
- min-width: 150px;
+    background: white;
+    padding: 25px 10px;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px #00000010;
 }
 
-footer {
- text-align: center;
- padding: 30px;
- border-top: 1px solid #b89646;
- margin-top: 50px;
- color: #d4af37;
+.category .icon {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 12px;
 }
-</style>
-</head>
 
-<body>
+.products {
+    padding: 45px 5%;
+    background: #F8EBD5;
+    text-align: center;
+}
 
-<header>
- <div class="logo">AFRIPOP</div>
- <nav>
- <a href="#">Home</a>
- <a href="#">Categories</a>
- <a href="#">Vendors</a>
- <a href="#">Login</a>
- </nav>
-</header>
+.product-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
 
-<section class="hero">
- <h1>WELCOME TO AFRIPOP</h1>
- <p>Discover. Shop. Connect. Everything in One Place.</p>
- <button onclick="alert('Welcome to AFRIPOP!')">
- START SHOPPING
- </button>
-</section>
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px #00000015;
+}
 
-<section class="categories">
- <h2>EXPLORE CATEGORIES</h2>
+.product-image {
+    font-size: 65px;
+    padding: 20px;
+}
 
- <div class="category-box">
- <div class="category">Fashion</div>
- <div class="category">Electronics</div>
- <div class="category">Beauty</div>
- <div class="category">Home & Living</div>
- </div>
-</section>
+.product h3 {
+    margin: 12px 0;
+}
 
-<footer>
- ©️ 2026 AFRIPOP. All Rights Reserved.
-</footer>
+.price {
+    color: var(--red);
+    font-weight: bold;
+    margin: 12px;
+    font-size: 18px;
+}
 
-</body>
-</html>
+.add-btn {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.vendor {
+    margin: 35px 5%;
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, var(--gold), var(--cream));
+    border-radius: 20px;
+}
+
+.vendor h2 {
+    color: var(--purple);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.vendor p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax
