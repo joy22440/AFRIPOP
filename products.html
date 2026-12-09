@@ -19,14 +19,10 @@ body {
 }
 
 header {
-    background: #650B65;
+    background: #F47721;
     color: white;
     padding: 22px 15px;
     text-align: center;
-}
-
-header h1 {
-    margin-bottom: 8px;
 }
 
 nav {
@@ -36,10 +32,10 @@ nav {
 }
 
 nav a {
-    color: #650B65;
+    color: #E96819;
     text-decoration: none;
     font-weight: bold;
-    margin: 0 10px;
+    margin: 0 8px;
 }
 
 .container {
@@ -50,7 +46,7 @@ nav a {
 
 h2 {
     margin-bottom: 20px;
-    color: #650B65;
+    color: #E96819;
 }
 
 .search {
@@ -119,6 +115,11 @@ h2 {
     border: none;
     border-radius: 20px;
     font-weight: bold;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #C51D1D;
 }
 
 .notice {
@@ -151,6 +152,7 @@ footer {
 <a href="login.html">Login</a>
 <a href="Customer-register.html">Join as Customer</a>
 <a href="Vendor-register.html">Become a Vendor</a>
+<a href="cart.html">🛒 My Cart</a>
 </nav>
 
 <div class="container">
@@ -160,6 +162,7 @@ footer {
 <input
 type="search"
 class="search"
+id="search"
 placeholder="Search for products..."
 >
 
@@ -176,54 +179,66 @@ placeholder="Search for products..."
 
 <div class="products">
 
-<div class="card">
+<div class="card" data-name="Fashion Collection">
 <div class="image-placeholder">👗</div>
 <h3>Fashion Collection</h3>
-<p class="price">Price coming soon</p>
-<button type="button">View Product</button>
+<p class="price">₦15,000</p>
+<button onclick="addToCart('Fashion Collection',15000)">
+Add to Cart
+</button>
 </div>
 
-<div class="card">
+<div class="card" data-name="Electronics">
 <div class="image-placeholder">📱</div>
 <h3>Electronics</h3>
-<p class="price">Price coming soon</p>
-<button type="button">View Product</button>
+<p class="price">₦25,000</p>
+<button onclick="addToCart('Electronics',25000)">
+Add to Cart
+</button>
 </div>
 
-<div class="card">
+<div class="card" data-name="Beauty Products">
 <div class="image-placeholder">💄</div>
 <h3>Beauty Products</h3>
-<p class="price">Price coming soon</p>
-<button type="button">View Product</button>
+<p class="price">₦8,000</p>
+<button onclick="addToCart('Beauty Products',8000)">
+Add to Cart
+</button>
 </div>
 
-<div class="card">
+<div class="card" data-name="Home & Living">
 <div class="image-placeholder">🛋️</div>
 <h3>Home & Living</h3>
-<p class="price">Price coming soon</p>
-<button type="button">View Product</button>
+<p class="price">₦30,000</p>
+<button onclick="addToCart('Home & Living',30000)">
+Add to Cart
+</button>
 </div>
 
-<div class="card">
+<div class="card" data-name="Shoes & Bags">
 <div class="image-placeholder">👟</div>
 <h3>Shoes & Bags</h3>
-<p class="price">Price coming soon</p>
-<button type="button">View Product</button>
+<p class="price">₦18,000</p>
+<button onclick="addToCart('Shoes & Bags',18000)">
+Add to Cart
+</button>
 </div>
 
-<div class="card">
+<div class="card" data-name="Accessories">
 <div class="image-placeholder">👜</div>
 <h3>Accessories</h3>
-<p class="price">Price coming soon</p>
-<button type="button">View Product</button>
+<p class="price">₦5,000</p>
+<button onclick="addToCart('Accessories',5000)">
+Add to Cart
+</button>
 </div>
 
 </div>
 
 <div class="notice">
-<strong>Coming soon:</strong> Real product listings, vendor uploads,
-shopping carts and secure checkout will be activated when AFRIPOP's
-database and marketplace system are connected.
+<strong>AFRIPOP Marketplace:</strong>
+More products from independent vendors will appear here.
+These are temporary demo listings for testing.
 </div>
 
 </div>
@@ -231,6 +246,51 @@ database and marketplace system are connected.
 <footer>
 <p>© 2026 AFRIPOP Marketplace. All rights reserved.</p>
 </footer>
+
+<script>
+
+function addToCart(name, price) {
+
+    let cart = JSON.parse(
+        localStorage.getItem("afripopCart")
+    ) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem(
+        "afripopCart",
+        JSON.stringify(cart)
+    );
+
+    alert(name + " added to your cart!");
+
+}
+
+document.getElementById("search").addEventListener("input", function() {
+
+    let searchText = this.value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(card => {
+
+        let name = card.dataset.name.toLowerCase();
+
+        card.style.display = name.includes(searchText) ? "" : "none";
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
