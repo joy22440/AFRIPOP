@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Admin Dashboard</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #292929;
+}
+header {
+    background: #F47721;
+    color: white;
+    padding: 22px;
+    font-size: 25px;
+    font-weight: bold;
+}
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+.welcome {
+    margin-bottom: 25px;
+}
+.welcome p {
+    color: #666;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #eee;
+}
+.card h3 {
+    color: #E96819;
+    font-size: 16px;
+}
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+}
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 22px;
+    box-shadow: 0 2px 8px #eee;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #F47721;
+    color: white;
+    font-size: 16px;
+}
+.secondary {
+    background: #292929;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+</style>
+</head>
+<body>
+<header>AFRIPOP ADMIN</header>
+<div class="container">
+<div class="welcome">
+<h2>Welcome, Administrator!</h2>
+<p>Manage and monitor your AFRIPOP marketplace.</p>
+</div>
+<div class="cards">
+<div class="card">
+<h3>Total Vendors</h3>
+<p>0</p>
+</div>
+<div class="card">
+<h3>Total Customers</h3>
+<p>0</p>
+</div>
+<div class="card">
+<h3>Total Products</h3>
+<p>0</p>
+</div>
+<div class="card">
+<h3>Total Orders</h3>
+<p>0</p>
+</div>
+<div class="card">
+<h3>Reported Products</h3>
+<p>0</p>
+</div>
+<div class="card">
+<h3>Marketplace Revenue</h3>
+<p>₦0</p>
+</div>
+</div>
+<div class="section">
+<h3>Vendor Management</h3>
+<button onclick="showMessage('Vendor management')">
+View Registered Vendors
+</button>
+<button onclick="showMessage('Vendor applications')">
+Review Vendor Applications
+</button>
+<button onclick="showMessage('Vendor accounts')">
+Manage Vendor Accounts
+</button>
+</div>
+<div class="section">
+<h3>Product Management</h3>
+<button onclick="showMessage('All marketplace products')">
+View All Products
+</button>
+<button onclick="showMessage('Reported products')">
+Review Reported Products
+</button>
+<button onclick="showMessage('Product moderation')">
+Manage Product Listings
+</button>
+</div>
+<div class="section">
+<h3>Order Management</h3>
+<button onclick="showMessage('Marketplace orders')">
+View All Orders
+</button>
+<button onclick="showMessage('Payments')">
+Monitor Payments
+</button>
+</div>
+<div class="section">
+<h3>Customer Management</h3>
+<button onclick="showMessage('Registered customers')">
+View Customers
+</button>
+<button onclick="showMessage('Customer complaints')">
+View Customer Complaints
+</button>
+</div>
+<div class="section">
+<h3>Marketplace Settings</h3>
+<button onclick="showMessage('Marketplace settings')">
+General Settings
+</button>
+<button onclick="showMessage('Marketplace reports')">
+View Business Reports
+</button>
+<button class="secondary" onclick="location.href='index.html'">
+Back to Homepage
+</button>
+</div>
+</div>
+<footer>
+© 2026 AFRIPOP. All Rights Reserved.
+</footer>
+<script>
+function showMessage(section) {
+    alert(section + " will become available after the database and admin system are connected.");
+}
+</script>
+</body>
+</html>
