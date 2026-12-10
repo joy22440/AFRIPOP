@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Add Product</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #292929;
+}
+
+header {
+    background: #F47721;
+    color: white;
+    padding: 22px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 22px;
+    max-width: 650px;
+    margin: auto;
+}
+
+h2 {
+    margin-bottom: 8px;
+}
+
+p {
+    color: #666;
+}
+
+label {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+textarea {
+    height: 110px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: #F47721;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    margin-top: 25px;
+}
+
+.preview {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    margin-top: 15px;
+    display: none;
+    background: white;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #E96819;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>AFRIPOP</header>
+
+<div class="container">
+
+<h2>Add New Product</h2>
+<p>Upload your products and make them available to customers.</p>
+
+<form id="productForm">
+
+<label>Product Name</label>
+<input type="text" id="name" placeholder="Enter product name" required>
+
+<label>Product Category</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Fashion</option>
+<option>Shoes</option>
+<option>Bags</option>
+<option>Beauty</option>
+<option>Electronics</option>
+<option>Home & Living</option>
+<option>Jewelry</option>
+<option>Accessories</option>
+<option>Food & Groceries</option>
+<option>Other</option>
+</select>
+
+<label>Product Price (₦)</label>
+<input type="number" id="price" placeholder="Enter price" min="1" required>
+
+<label>Product Description</label>
+<textarea id="description" placeholder="Describe your product..." required></textarea>
+
+<label>Product Image</label>
+<input type="file" id="image" accept="image/*" required>
+
+<img id="preview" class="preview">
+
+<button type="submit">Save Product</button>
+
+</form>
+
+<a class="back" href="vendor-dashboard.html">← Back to Vendor Dashboard</a>
+
+</div>
+
+<script>
+const imageInput = document.getElementById("image");
+const preview = document.getElementById("preview");
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+
+document.getElementById("productForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Product form completed! Database connection will be added later.");
+});
+</script>
+
+</body>
+</html>
