@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Vendor Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #292929;
+}
+
+header {
+    background: #F47721;
+    color: white;
+    padding: 20px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 5px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.card h3 {
+    color: #E96819;
+    margin-top: 0;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+button {
+    background: #F47721;
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.section {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>AFRIPOP</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>Welcome, Vendor!</h2>
+<p>Manage your store and grow your business with AFRIPOP.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Products</h3>
+<p>0</p>
+</div>
+
+<div class="card">
+<h3>Total Orders</h3>
+<p>0</p>
+</div>
+
+<div class="card">
+<h3>Total Sales</h3>
+<p>₦0</p>
+</div>
+
+<div class="card">
+<h3>Store Status</h3>
+<p>Active</p>
+</div>
+
+</div>
+
+<div class="section">
+<h3>Manage Your Store</h3>
+
+<a href="Add-products.html">
+<button>Add New Product</button>
+</a>
+
+<button onclick="alert('Your products will appear here.')">
+View My Products
+</button>
+
+<button onclick="alert('Your orders will appear here.')">
+Manage Orders
+</button>
+
+<button onclick="alert('Store settings coming soon.')">
+Store Settings
+</button>
+
+</div>
+
+<div class="section">
+<h3>Need Help?</h3>
+<p>Contact AFRIPOP support if you need assistance with your store.</p>
+</div>
+
+</div>
+
+</body>
+</html>
