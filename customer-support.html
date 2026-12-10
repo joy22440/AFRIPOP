@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Customer Support</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #292929;
+}
+
+header {
+    background: #F47721;
+    color: white;
+    padding: 22px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 22px;
+}
+
+.intro {
+    color: #666;
+    line-height: 1.6;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px #eee;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+textarea {
+    height: 120px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: #F47721;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+.contact {
+    background: #fff0df;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+a {
+    color: #E96819;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>AFRIPOP</header>
+
+<div class="container">
+
+<h2>Customer Support</h2>
+
+<p class="intro">
+We're here to help! Contact AFRIPOP whenever you need assistance with shopping, orders, vendors or deliveries.
+</p>
+
+<div class="section">
+
+<h3>How Can We Help You?</h3>
+
+<form id="supportForm">
+
+<label>Full Name</label>
+<input type="text" placeholder="Enter your name" required>
+
+<label>Email Address</label>
+<input type="email" placeholder="Enter your email" required>
+
+<label>Order Number (if applicable)</label>
+<input type="text" placeholder="Enter order number">
+
+<label>What Do You Need Help With?</label>
+
+<select required>
+<option value="">Select a topic</option>
+<option>Order Problems</option>
+<option>Payment Issues</option>
+<option>Delivery Problems</option>
+<option>Vendor Complaints</option>
+<option>Product Complaints</option>
+<option>Account Problems</option>
+<option>Other</option>
+</select>
+
+<label>Describe Your Problem</label>
+
+<textarea placeholder="Tell us how we can help you..." required></textarea>
+
+<button type="submit">Submit Request</button>
+
+</form>
+
+</div>
+
+<div class="section">
+
+<h3>Contact AFRIPOP</h3>
+
+<div class="contact">
+<strong>Customer Care</strong>
+<p>Our support team is here to assist customers and vendors.</p>
+</div>
+
+<div class="contact">
+<strong>Vendor Support</strong>
+<p>Get assistance with your AFRIPOP store.</p>
+</div>
+
+<div class="contact">
+<strong>Delivery Support</strong>
+<p>Get help with your orders and deliveries.</p>
+</div>
+
+</div>
+
+<p style="margin-top:25px;">
+<a href="index.html">← Back to Homepage</a>
+</p>
+
+</div>
+
+<script>
+document.getElementById("supportForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Your support request form is ready! Actual submission will work after database connection.");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
