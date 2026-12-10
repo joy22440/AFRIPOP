@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Checkout</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #FFFAF0;
+    color: #292329;
+}
+
+header {
+    background: #F47721;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #E96819;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #ddd;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #E96819;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    background: #F47721;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 21px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AFRIPOP</h1>
+<p>Secure Checkout</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">My Cart</a>
+</nav>
+
+<div class="container">
+
+<div class="box">
+<h2>Order Summary</h2>
+<div id="orderItems"></div>
+<div class="total" id="total"></div>
+</div>
+
+<div class="box">
+<h2>Delivery Information</h2>
+
+<form id="checkoutForm">
+
+<label>Full Name</label>
+<input type="text" id="name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" required>
+
+<label>Email Address</label>
+<input type="email" id="email" required>
+
+<label>State</label>
+<select id="state" required>
+<option value="">Select your state</option>
+<option>Abia</option>
+<option>Adamawa</option>
+<option>Akwa Ibom</option>
+<option>Anambra</option>
+<option>Bauchi</option>
+<option>Bayelsa</option>
+<option>Benue</option>
+<option>Borno</option>
+<option>Cross River</option>
+<option>Delta</option>
+<option>Ebonyi</option>
+<option>Edo</option>
+<option>Ekiti</option>
+<option>Enugu</option>
+<option>FCT Abuja</option>
+<option>Gombe</option>
+<option>Imo</option>
+<option>Jigawa</option>
+<option>Kaduna</option>
+<option>Kano</option>
+<option>Katsina</option>
+<option>Kebbi</option>
+<option>Kogi</option>
+<option>Kwara</option>
+<option>Lagos</option>
+<option>Nasarawa</option>
+<option>Niger</option>
+<option>Ogun</option>
+<option>Ondo</option>
+<option>Osun</option>
+<option>Oyo</option>
+<option>Plateau</option>
+<option>Rivers</option>
+<option>Sokoto</option>
+<option>Taraba</option>
+<option>Yobe</option>
+<option>Zamfara</option>
+</select>
+
+<label>Delivery Address</label>
+<textarea id="address" rows="4" required></textarea>
+
+<button type="submit">Place Order</button>
+
+</form>
+</div>
+
+</div>
+
+<footer>
+© 2026 AFRIPOP Marketplace. All Rights Reserved.
+</footer>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("afripopCart")) || [];
+
+let total = 0;
+
+function displayOrder() {
+
+    let box = document.getElementById("orderItems");
+
+    if (cart.length === 0) {
+        box.innerHTML = "<p>Your cart is empty. Please add products first.</p>";
+        document.querySelector("#checkoutForm button").disabled = true;
+        return;
+    }
+
+    let html = "";
+
+    cart.forEach(item => {
+
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        html += `
+        <p>${item.name} × ${item.quantity} — ₦${subtotal.toLocaleString()}</p>
+        `;
+
+    });
+
+    box.innerHTML = html;
+
+    document.getElementById("total").textContent =
+        "Total: ₦" + total.toLocaleString();
+
+}
+
+displayOrder();
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let order = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        email: document.getElementById("email").value,
+        state: document.getElementById("state").value,
+        address: document.getElementById("address").value,
+        products: cart,
+        total: total,
+        date: new Date().toISOString()
+    };
+
+    let orders = JSON.parse(localStorage.getItem("afripopOrders")) || [];
+
+    orders.push(order);
+
+    localStorage.setItem("afripopOrders", JSON.stringify(orders));
+
+    alert("Your order has been saved on this device! Payment and delivery confirmation are not yet connected.");
+
+    localStorage.removeItem("afripopCart");
+
+    window.location.href = "index.html";
+
+});
+
+</script>
+
+</body>
+</html>
