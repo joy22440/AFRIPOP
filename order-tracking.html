@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AFRIPOP - Order Tracking</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #292929;
+}
+
+header {
+    background: #F47721;
+    color: white;
+    padding: 22px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 22px;
+}
+
+h2 {
+    font-size: 27px;
+}
+
+.intro {
+    color: #666;
+    line-height: 1.6;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 22px;
+    box-shadow: 0 2px 8px #eee;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    background: #F47721;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.status {
+    margin-top: 25px;
+    display: none;
+}
+
+.step {
+    padding: 15px;
+    border-left: 4px solid #ddd;
+    margin-bottom: 15px;
+    background: #fffaf5;
+}
+
+.step.active {
+    border-left-color: #F47721;
+}
+
+.step h3 {
+    margin: 0 0 7px;
+}
+
+.step p {
+    color: #666;
+    margin: 0;
+}
+
+.note {
+    background: #fff0df;
+    padding: 15px;
+    border-radius: 8px;
+    color: #80502a;
+    line-height: 1.5;
+}
+
+a {
+    color: #E96819;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>AFRIPOP</header>
+
+<div class="container">
+
+<h2>Track Your Order</h2>
+
+<p class="intro">
+Stay updated on your purchases.
+Enter your order number to check your delivery progress.
+</p>
+
+<div class="section">
+
+<label>Enter Order Number</label>
+
+<input type="text" id="orderNumber"
+placeholder="e.g. AFRI-10001">
+
+<button onclick="trackOrder()">
+Track Order
+</button>
+
+</div>
+
+<div class="section status" id="result">
+
+<h2>Order Information</h2>
+
+<p><strong>Order Number:</strong>
+<span id="displayNumber"></span></p>
+
+<p><strong>Payment Status:</strong> Pending verification</p>
+
+<p><strong>Delivery Status:</strong> Processing</p>
+
+<h3>Delivery Progress</h3>
+
+<div class="step active">
+<h3>✓ Order Placed</h3>
+<p>Your order has been received.</p>
+</div>
+
+<div class="step">
+<h3>2. Processing</h3>
+<p>Your order is being prepared.</p>
+</div>
+
+<div class="step">
+<h3>3. Shipped</h3>
+<p>Your order is on its way.</p>
+</div>
+
+<div class="step">
+<h3>4. Delivered</h3>
+<p>Your order has been delivered.</p>
+</div>
+
+<div class="note">
+This is a demonstration of the tracking page.
+Real order information and delivery updates will be connected later.
+</div>
+
+</div>
+
+<a href="customer-dashboard.html">
+← Back to Customer Dashboard
+</a>
+
+</div>
+
+<script>
+
+function trackOrder() {
+
+    const order = document.getElementById("orderNumber").value.trim();
+
+    if (order === "") {
+        alert("Please enter your order number.");
+        return;
+    }
+
+    document.getElementById("displayNumber").textContent = order;
+
+    document.getElementById("result").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
