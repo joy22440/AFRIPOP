@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Order Confirmation</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #292329;
+}
+header {
+  background: #F47721;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+.success-icon {
+  font-size: 65px;
+  color: #22a06b;
+}
+h2 {
+  color: #F47721;
+}
+.order-number {
+  background: #fff1e5;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+  font-weight: bold;
+}
+.details {
+  text-align: left;
+  margin-top: 25px;
+  line-height: 1.9;
+}
+button {
+  width: 100%;
+  background: #F47721;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+button:hover {
+  background: #E96819;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AFRIPOP</h1>
+  <p>Your Marketplace</p>
+</header>
+<div class="container">
+<div class="card">
+<div class="success-icon">✓</div>
+<h2>Thank You for Your Order!</h2>
+<p>Your order has been received successfully.</p>
+<div class="order-number">
+Order Number: Pending Confirmation
+</div>
+<div class="details">
+<p><strong>Order Status:</strong> Awaiting Processing</p>
+<p><strong>Payment Status:</strong> Pending Verification</p>
+<p><strong>Delivery Status:</strong> Not Yet Shipped</p>
+</div>
+<p>We'll update you when your order is processed.</p>
+<button onclick="window.location.href='products.html'">
+Continue Shopping
+</button>
+</div>
+</div>
+<footer>
+© 2026 AFRIPOP Marketplace. All rights reserved.
+</footer>
+</body>
+</html>
