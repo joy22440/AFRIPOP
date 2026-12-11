@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Track Order</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #292329;
+}
+header {
+  background: #F47721;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+.container {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+h2 {
+  color: #F47721;
+}
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  background: #F47721;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 18px;
+  cursor: pointer;
+}
+.result {
+  display: none;
+  margin-top: 25px;
+  padding: 18px;
+  background: #fff1e5;
+  border-radius: 10px;
+}
+.status {
+  margin: 15px 0;
+  line-height: 1.8;
+}
+.notice {
+  font-size: 13px;
+  color: #777;
+  margin-top: 20px;
+  line-height: 1.5;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AFRIPOP</h1>
+  <p>Track Your Order</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>Where Is Your Order?</h2>
+<p>Enter your order number below to check your delivery status.</p>
+
+Order Number
+
+<input type="text" id="orderNumber" placeholder="Enter your order number">
+
+Track My Order
+
+<div class="result" id="result">
+  <h3>Order Tracking Information</h3>
+  <div class="status">
+    <p><strong>Order Number:</strong> <span id="displayNumber"></span></p>
+    <p><strong>Order Status:</strong> Awaiting Processing</p>
+    <p><strong>Payment Status:</strong> Pending Verification</p>
+    <p><strong>Delivery Status:</strong> Not Yet Shipped</p>
+  </div>
+</div>
+<p class="notice">
+This is a demonstration tracking page. Real order information and delivery updates will be connected to the AFRIPOP database later.
+</p>
+</div>
+</div>
+<footer>
+© 2026 AFRIPOP Marketplace. All rights reserved.
+</footer>
+<script>
+function trackOrder() {
+  const order = document.getElementById("orderNumber").value.trim();
+  if (order === "") {
+    alert("Please enter your order number.");
+    return;
+  }
+  document.getElementById("displayNumber").textContent = order;
+  document.getElementById("result").style.display = "block";
+}
+</script>
+</body>
+</html>
