@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIPOP - Contact Us</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #292329;
+}
+header {
+  background: #F47721;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+h2 {
+  color: #F47721;
+}
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+}
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background: #F47721;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.info {
+  line-height: 1.8;
+}
+.notice {
+  background: #fff1e5;
+  padding: 12px;
+  border-radius: 8px;
+  color: #76502e;
+  font-size: 13px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AFRIPOP</h1>
+  <p>We're Here to Help</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>Contact Our Support Team</h2>
+<p>
+Have a question about shopping, selling, payments, or deliveries?
+Send us a message.
+</p>
+<form onsubmit="sendMessage(event)">
+
+Full Name
+Email Address
+What is your enquiry about?
+<option value="">Select an option</option>
+<option>Customer Support</option>
+<option>Vendor Support</option>
+<option>Orders and Delivery</option>
+<option>Payments</option>
+<option>Business Enquiries</option>
+<option>Other</option>
+</select>
+
+Your Message
+
+<textarea id="message" placeholder="Write your message here..." required></textarea>
+
+Send Message
+
+</form>
+</div>
+<div class="card">
+<h2>Customer Support</h2>
+<div class="info">
+<p><strong>Customer Assistance:</strong> Available for shopping and order enquiries.</p>
+<p><strong>Vendor Assistance:</strong> Help with vendor registration and marketplace questions.</p>
+<p><strong>Business Enquiries:</strong> Partnerships and business opportunities.</p>
+</div>
+<div class="notice">
+Our contact form is currently a prototype. Messages will be connected to the AFRIPOP support system when the database and backend are ready.
+</div>
+</div>
+</div>
+<footer>
+© 2026 AFRIPOP Marketplace. All rights reserved.
+</footer>
+<script>
+function sendMessage(event) {
+  event.preventDefault();
+  alert("Thank you for contacting AFRIPOP! Our support messaging system will be connected soon.");
+}
+</script>
+</body>
+</html>
