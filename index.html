@@ -447,16 +447,15 @@ function searchCategories() {
     });
 }
 </script>
-
 <!-- AFRIPOP SUPABASE CONNECTION -->
 <script type="module">
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
 const SUPABASE_URL =
-'https://ggqaecwvedggwdbqtqsy.supabase.co';
+https://ggqaecwvedggwdbqtqsy.supabase.co/rest/v1/
 
-const SUPABASE_KEY https://ggqaecwvedggwdbqtqsy.supabase.co/rest/v1/
+const SUPABASE_KEY =
 sb_publishable_pWOjm3pQ8LZEMZH-S44iEg_SdRSXyzA
 
 window.supabaseClient = createClient(
@@ -466,6 +465,7 @@ window.supabaseClient = createClient(
 
 console.log('AFRIPOP Supabase client initialized!');
 </script>
+
 
 </body>
 </html>
