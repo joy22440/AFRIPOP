@@ -4,21 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Join AFRIPOP</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
 body {
     font-family: Arial, sans-serif;
-    background: #FFFAF0;
+    background: #FFFAF5;
     color: #292329;
     padding: 25px 15px;
 }
-
 .container {
     max-width: 500px;
     margin: 35px auto;
@@ -27,25 +25,21 @@ body {
     border-radius: 18px;
     box-shadow: 0 4px 18px rgba(0,0,0,0.08);
 }
-
 h1 {
     text-align: center;
-    color: #650B65;
+    color: #F47721;
     margin-bottom: 12px;
 }
-
 .subtitle {
     text-align: center;
     margin-bottom: 25px;
     line-height: 1.6;
 }
-
 label {
     display: block;
     font-weight: bold;
     margin: 16px 0 8px;
 }
-
 input {
     width: 100%;
     padding: 14px;
@@ -53,19 +47,22 @@ input {
     border-radius: 8px;
     font-size: 16px;
 }
-
 button {
     width: 100%;
     padding: 15px;
     margin-top: 25px;
-    background: #E52525;
+    background: #F47721;
     color: white;
     border: none;
     border-radius: 30px;
     font-size: 17px;
     font-weight: bold;
+    cursor: pointer;
 }
-
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 .notice {
     margin-top: 20px;
     padding: 12px;
@@ -74,59 +71,155 @@ button {
     line-height: 1.5;
     font-size: 13px;
 }
-
+.message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+    display: none;
+    overflow-wrap: anywhere;
+}
 .back {
     display: block;
     text-align: center;
     margin-top: 20px;
-    color: #650B65;
+    color: #F47721;
     text-decoration: none;
 }
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <h1>JOIN AFRIPOP</h1>
-
 <p class="subtitle">
 Create your customer account and discover amazing products
 from vendors across our marketplace.
 </p>
-
 <form id="customerForm">
 
-<label>Full Name</label>
-<input type="text" placeholder="Enter your full name" required>
+Full Name
+<input
+type=“text”
+id=“fullName”
+placeholder=“Enter your full name”
+autocomplete=“name”
+required
 
-<label>Email Address</label>
-<input type="email" placeholder="Enter your email" required>
+Email Address
+<input
+type=“email”
+id=“email”
+placeholder=“Enter your email”
+autocomplete=“email”
+required
 
-<label>Phone Number</label>
-<input type="tel" placeholder="Enter your phone number" required>
+Phone Number
+<input
+type=“tel”
+id=“phone”
+placeholder=“Enter your phone number”
+autocomplete=“tel”
+required
 
-<button type="submit">CREATE CUSTOMER ACCOUNT</button>
+Password
+<input
+type=“password”
+id=“password”
+placeholder=“Create a password”
+autocomplete=“new-password”
+minlength=“6”
+required
 
+Confirm Password
+<input
+type=“password”
+id=“confirmPassword”
+placeholder=“Enter your password again”
+autocomplete=“new-password”
+required
+
+<button type="submit" id="submitButton">
+CREATE CUSTOMER ACCOUNT
+</button>
 </form>
-
+<div class="message" id="message" role="status"></div>
 <div class="notice">
-<strong>Important:</strong> This is a registration-page preview.
-Customer account registration is not active yet.
-Do not enter or submit real personal information.
+<strong>Welcome to AFRIPOP!</strong>
+Your account details will be handled through our secure
+Supabase authentication connection.
 </div>
 
-<a href="index.html" class="back">← Back to AFRIPOP Homepage</a>
+← Back to AFRIPOP Homepage
 
 </div>
-
 <script>
-document.getElementById("customerForm").addEventListener("submit", function(event) {
+const SUPABASE_URL = "https://ggqaecwvedggwdbqtqsy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_pWOjm3pQ8LZEMZH-S44iEg_SdRSXyzA";
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+const form = document.getElementById("customerForm");
+const button = document.getElementById("submitButton");
+const messageBox = document.getElementById("message");
+function showMessage(message, success = false) {
+    messageBox.style.display = "block";
+    messageBox.style.background = success ? "#E8F8EC" : "#FFEAEA";
+    messageBox.style.color = success ? "#176B35" : "#B42318";
+    messageBox.textContent = message;
+}
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
-    alert("Customer registration is coming soon!");
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    if (password !== confirmPassword) {
+        showMessage("Your passwords do not match.");
+        return;
+    }
+    if (password.length < 6) {
+        showMessage("Your password must contain at least 6 characters.");
+        return;
+    }
+    button.disabled = true;
+    button.textContent = "CREATING ACCOUNT...";
+    messageBox.style.display = "none";
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullName,
+                    phone: phone,
+                    user_type: "customer"
+                }
+            }
+        });
+        if (error) {
+            throw error;
+        }
+        if (data.session) {
+            showMessage(
+                "Your AFRIPOP customer account has been created successfully!",
+                true
+            );
+        } else {
+            showMessage(
+                "Registration received! Please check your email for a confirmation link before signing in.",
+                true
+            );
+        }
+        form.reset();
+    } catch (error) {
+        showMessage(error.message || "Registration failed. Please try again.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "CREATE CUSTOMER ACCOUNT";
+    }
 });
 </script>
-
 </body>
 </html>
