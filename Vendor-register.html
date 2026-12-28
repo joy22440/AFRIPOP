@@ -12,7 +12,7 @@
 }
 body {
     font-family: Arial, sans-serif;
-    background: #FFFAF0;
+    background: #FFFAF5;
     color: #292329;
     padding: 25px 15px;
 }
@@ -26,7 +26,7 @@ body {
 }
 h1 {
     text-align: center;
-    color: #650B65;
+    color: #F47721;
     margin-bottom: 12px;
 }
 .subtitle {
@@ -39,23 +39,25 @@ label {
     font-weight: bold;
     margin: 16px 0 8px;
 }
-input, select {
+input, select, textarea {
     width: 100%;
     padding: 14px;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 16px;
+    background: white;
 }
 button {
     width: 100%;
     padding: 15px;
     margin-top: 25px;
-    background: #E52525;
+    background: #F47721;
     color: white;
     border: none;
     border-radius: 30px;
     font-size: 17px;
     font-weight: bold;
+    cursor: pointer;
 }
 .notice {
     margin-top: 20px;
@@ -69,7 +71,7 @@ button {
     display: block;
     text-align: center;
     margin-top: 20px;
-    color: #650B65;
+    color: #F47721;
     text-decoration: none;
 }
 </style>
@@ -79,7 +81,7 @@ button {
 <h1>JOIN AFRIPOP</h1>
 <p class="subtitle">
 Become a vendor and bring your business
-to our growing online marketplace.
+to our growing Nigeria and Ghana marketplace.
 </p>
 <form id="vendorForm">
 
@@ -87,9 +89,13 @@ Full Name
 Business Name
 Email Address
 Phone Number
-Business Category
+Country
+<option value="">Select your country</option>
+<option value="Nigeria">Nigeria</option>
+<option value="Ghana">Ghana</option>
+</select>
 
-<select required>
+Business Category
 <option value="">Select a category</option>
 <option>Fashion</option>
 <option>Electronics</option>
@@ -97,16 +103,20 @@ Business Category
 <option>Home & Living</option>
 <option>Shoes & Bags</option>
 <option>Accessories</option>
+<option>Food & Groceries</option>
 <option>Other</option>
 </select>
+
+Business Description
+
+<textarea id="description" rows="4" required placeholder="Tell customers about your business"></textarea>
 
 REGISTER AS A VENDOR
 
 </form>
 <div class="notice">
-<strong>Important:</strong> This is a registration-page preview.
-Account registration is not active yet. Do not enter or submit
-real personal information.
+<strong>Welcome to AFRIPOP!</strong>
+Vendors from Nigeria and Ghana are welcome.
 </div>
 
 ← Back to AFRIPOP Homepage
@@ -115,7 +125,7 @@ real personal information.
 <script>
 document.getElementById("vendorForm").addEventListener("submit", function(event) {
     event.preventDefault();
-    alert("Vendor registration is coming soon!");
+    alert("Registration form is ready. Database connection is the next step.");
 });
 </script>
 </body>
